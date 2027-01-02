@@ -1,0 +1,36 @@
+# Model SHA-256 7f14daffec93b70b87ea8799400ec92ddfc0253b06837bd73f38fc2d439ead04
+# brilliance-fetch: davetha/Qwen4-35B-A3B-Uncensored-Radiance-IQ4R-V4-DFlash2 ff20563d96af7769ee51483c950d046cd7de5401 qwen4-35b-a3b-uncensored-iq4r-v4-df2.rad
+server:
+  host: 127.0.0.1
+  port: 8000
+memory:
+  gpu-headroom-mib: 256
+scheduler:
+  load-timeout: 600s
+models:
+  qwen4-35b-a3b:
+    model: brl://hf/davetha/Qwen4-35B-A3B-Uncensored-Radiance-IQ4R-V4-DFlash2/qwen4-35b-a3b-uncensored-iq4r-v4-df2.rad
+    tp: 1
+    max-num-seqs: 1
+    max-model-len: 262144
+    kv-cache-dtype: i6r
+    placement: expert_tiered
+    host-pool-mib: 6144
+    weights-disk-tier: false
+    prefill-staging: on
+    expert-ram-mib: 0
+    deterministic: false
+    prefix-cache-mib: 0
+    checkpoint-slots: 2
+    num-speculative-tokens: auto
+    draft-window: adaptive
+    draft-hybrid: on
+    checkpoint-draft-window: true
+    vision-tower-placement: disk
+    ngram-placement: disk
+    ngram-warm: false
+    max-num-batched-tokens: 1536
+    kv-streaming: 49152
+    kv-host-tokens: 264192
+    draft-verify: block
+    checkpoint-interval: 1536
